@@ -63,7 +63,6 @@
       overflow-x: hidden;
     }
 
-    /* Canvas Ambiental (Nieve + Destellos + Fuegos Artificiales) */
     #magic-canvas {
       position: fixed;
       inset: 0;
@@ -73,7 +72,6 @@
       z-index: 40;
     }
 
-    /* Luces superiores navideñas */
     .fairy-lights {
       position: fixed;
       top: 0;
@@ -118,9 +116,7 @@
       100% { opacity: 1; transform: scale(1.08); }
     }
 
-    /* =========================================
-       ETAPA 1: CAJA DE REGALO 3D INTERACTIVA
-       ========================================= */
+    /* ETAPA 1: CAJA DE REGALO 3D */
     .gift-stage {
       perspective: 1100px;
     }
@@ -214,16 +210,8 @@
       box-shadow: 0 0 18px rgba(245, 196, 81, 0.6);
     }
 
-    .bow-loop-left {
-      left: 6px;
-      transform: rotate(-18deg);
-    }
-
-    .bow-loop-right {
-      right: 6px;
-      border-radius: 50% 50% 50% 10%;
-      transform: rotate(18deg);
-    }
+    .bow-loop-left { left: 6px; transform: rotate(-18deg); }
+    .bow-loop-right { right: 6px; border-radius: 50% 50% 50% 10%; transform: rotate(18deg); }
 
     .bow-knot {
       position: absolute;
@@ -251,7 +239,6 @@
       transition: all 0.8s ease;
     }
 
-    /* Animación al abrir la caja */
     .gift-opened .gift-lid {
       transform: translateY(-130px) rotate(-24deg) scale(0.95);
       opacity: 0;
@@ -267,9 +254,6 @@
       transform: translateX(-50%) scale(2.4);
     }
 
-    /* =========================================
-       TARJETAS Y CRISTAL ESMERILADO
-       ========================================= */
     .glass-card {
       background: linear-gradient(145deg, rgba(16, 42, 48, 0.72), rgba(7, 20, 26, 0.86));
       backdrop-filter: blur(14px);
@@ -278,9 +262,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    /* =========================================
-       ESFERAS DEL ÁRBOL INTERACTIVO
-       ========================================= */
     .ornament-btn {
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
       cursor: pointer;
@@ -303,9 +284,6 @@
       animation: pulseRing 2.2s infinite ease-out;
     }
 
-    /* =========================================
-       GALERÍA POLAROID
-       ========================================= */
     .polaroid-card {
       background: #fdfbf7;
       color: #1e293b;
@@ -322,9 +300,6 @@
       z-index: 10;
     }
 
-    /* =========================================
-       ESTACIÓN DE CARTAS SELLADAS (SOBRES 3D)
-       ========================================= */
     .envelope-stage {
       perspective: 1200px;
     }
@@ -410,7 +385,6 @@
       pointer-events: none;
     }
 
-    /* Billete Dorado / Vale Sorpresa */
     .golden-ticket {
       background: linear-gradient(135deg, #fef08a 0%, #f5c451 35%, #d97706 75%, #fde047 100%);
       color: #3b1d06;
@@ -439,22 +413,10 @@
       60%, 100% { left: 130%; }
     }
 
-    /* =========================================
-       FAROLILLO DE DESEOS 2027
-       ========================================= */
     @keyframes lanternRise {
-      0% {
-        transform: translateY(0) scale(1) rotate(0deg);
-        opacity: 1;
-      }
-      50% {
-        transform: translateY(-220px) scale(0.82) rotate(4deg);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translateY(-540px) scale(0.35) rotate(-5deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(-220px) scale(0.82) rotate(4deg); opacity: 0.95; }
+      100% { transform: translateY(-540px) scale(0.35) rotate(-5deg); opacity: 0; }
     }
 
     .sky-lantern {
@@ -481,7 +443,6 @@
       z-index: 30;
     }
 
-    /* Utilidades de transición */
     .fade-in-up {
       animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -494,10 +455,8 @@
 </head>
 <body class="selection:bg-gold selection:text-midnight">
 
-  <!-- Canvas para nieve mágica, chispas doradas y fuegos artificiales -->
   <canvas id="magic-canvas"></canvas>
 
-  <!-- Guirnalda superior de luces navideñas -->
   <div class="fairy-lights" aria-hidden="true">
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
@@ -506,7 +465,7 @@
     <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
   </div>
 
-  <!-- Controles flotantes superiores: Música y Personalizar -->
+  <!-- Controles flotantes superiores -->
   <div class="fixed top-11 right-3 sm:right-6 z-50 flex items-center gap-2">
     <button
       id="btn-music"
@@ -521,7 +480,7 @@
     <button
       id="btn-customize"
       type="button"
-      title="Personalizar nombres y regalo"
+      title="Personalizar nombres, fotos y enlace"
       class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-midnight/80 hover:bg-pine border border-gold/40 text-goldLight text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition active:scale-95"
     >
       <span>✏️</span>
@@ -529,9 +488,7 @@
     </button>
   </div>
 
-  <!-- =========================================================
-       ETAPA 1: PANTALLA INICIAL (EL REGALO ENVUELTO)
-       ========================================================= -->
+  <!-- ETAPA 1: PANTALLA INICIAL -->
   <section
     id="stage-intro"
     class="min-h-screen flex flex-col items-center justify-center px-4 pt-16 pb-12 text-center relative z-20 transition-all duration-700"
@@ -549,7 +506,6 @@
         Alguien preparó este rincón mágico lleno de recuerdos, cartas y buenos deseos para cerrar este <strong class="text-gold">2026</strong> y recibir juntos el <strong class="text-gold">2027</strong>.
       </p>
 
-      <!-- Caja de Regalo 3D -->
       <div class="gift-stage my-2">
         <div
           id="gift-box"
@@ -587,12 +543,9 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       CONTENIDO PRINCIPAL DESBLOQUEADO (ETAPAS 2, 3 Y 4)
-       ========================================================= -->
+  <!-- CONTENIDO PRINCIPAL DESBLOQUEADO -->
   <main id="main-experience" class="hidden relative z-20 pb-24">
 
-    <!-- Barra de navegación rápida entre secciones -->
     <nav class="sticky top-3 z-40 max-w-fit mx-auto px-3 py-1.5 rounded-full bg-midnight/85 border border-gold/30 backdrop-blur-md shadow-xl flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
       <a href="#sec-arbol" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">🎄 Árbol</a>
       <a href="#sec-galeria" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">📸 Postales</a>
@@ -600,7 +553,6 @@
       <a href="#sec-2027" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">🎆 2027</a>
     </nav>
 
-    <!-- HERO DE BIENVENIDA -->
     <header class="max-w-4xl mx-auto px-4 pt-14 pb-10 text-center fade-in-up">
       <p class="font-script text-3xl sm:text-4xl text-gold mb-2">¡Feliz Navidad y Próspero Año Nuevo!</p>
       <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-wide leading-tight">
@@ -612,9 +564,7 @@
       </p>
     </header>
 
-    <!-- =========================================================
-         ETAPA 2A: ÁRBOL DE NAVIDAD INTERACTIVO CON ESFERAS MÁGICAS
-         ========================================================= -->
+    <!-- ETAPA 2A: ÁRBOL DE NAVIDAD INTERACTIVO -->
     <section id="sec-arbol" class="max-w-5xl mx-auto px-4 py-10">
       <div class="glass-card rounded-3xl p-6 sm:p-10">
         <div class="text-center mb-8">
@@ -626,7 +576,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Árbol SVG Interactivo -->
           <div class="lg:col-span-6 flex justify-center">
             <svg viewBox="0 0 360 430" class="w-full max-w-[330px] h-auto drop-shadow-[0_18px_35px_rgba(0,0,0,0.65)]" role="img" aria-label="Árbol de Navidad interactivo">
               <defs>
@@ -645,28 +594,20 @@
                 </linearGradient>
               </defs>
 
-              <!-- Resplandor detrás del árbol -->
               <circle cx="180" cy="210" r="145" fill="url(#starGlow)" opacity="0.22" />
-
-              <!-- Tronco -->
               <rect x="158" y="345" width="44" height="52" rx="6" fill="#5c3317" />
               <rect x="165" y="345" width="12" height="52" fill="#78350f" opacity="0.6" />
-
-              <!-- Base nevada -->
               <ellipse cx="180" cy="400" rx="125" ry="18" fill="#e2e8f0" opacity="0.9" />
               <ellipse cx="180" cy="398" rx="95" ry="11" fill="#ffffff" />
 
-              <!-- Capas del pino -->
               <polygon points="180,175 45,352 315,352" fill="url(#treeGrad1)" stroke="#14532d" stroke-width="2" />
               <polygon points="180,115 68,272 292,272" fill="url(#treeGrad2)" stroke="#14532d" stroke-width="2" />
               <polygon points="180,58 96,192 264,192" fill="url(#treeGrad1)" stroke="#15803d" stroke-width="2" />
 
-              <!-- Guirnaldas doradas -->
               <path d="M115,165 Q180,195 245,165" fill="none" stroke="#f5c451" stroke-width="3" stroke-dasharray="6 5" opacity="0.85" />
               <path d="M88,245 Q180,285 272,245" fill="none" stroke="#f5c451" stroke-width="3.5" stroke-dasharray="7 6" opacity="0.85" />
               <path d="M62,322 Q180,368 298,322" fill="none" stroke="#f5c451" stroke-width="4" stroke-dasharray="8 6" opacity="0.85" />
 
-              <!-- Estrella Superior -->
               <circle cx="180" cy="44" r="36" fill="url(#starGlow)" />
               <polygon
                 points="180,14 188,33 209,35 193,48 198,68 180,57 162,68 167,48 151,35 172,33"
@@ -675,7 +616,6 @@
                 stroke-width="1.5"
               />
 
-              <!-- 6 Esferas Interactivas -->
               <g class="ornament-btn" data-ornament="0" tabindex="0">
                 <circle cx="152" cy="142" r="18" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
                 <circle cx="152" cy="142" r="14" fill="#ef4444" stroke="#fef08a" stroke-width="2" />
@@ -712,7 +652,6 @@
                 <circle cx="104" cy="310" r="4.5" fill="#ffffff" opacity="0.7" />
               </g>
 
-              <!-- Regalos al pie del árbol -->
               <rect x="205" y="362" width="38" height="32" rx="4" fill="#b91c1c" />
               <rect x="220" y="362" width="8" height="32" fill="#f5c451" />
               <rect x="250" y="370" width="30" height="24" rx="4" fill="#1d4ed8" />
@@ -720,7 +659,6 @@
             </svg>
           </div>
 
-          <!-- Tarjeta de revelación de la esfera seleccionada -->
           <div class="lg:col-span-6">
             <div
               id="ornament-card"
@@ -757,9 +695,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         ETAPA 2B: GALERÍA DE POSTALES NAVIDEÑAS (POLAROIDS)
-         ========================================================= -->
+    <!-- ETAPA 2B: GALERÍA DE POSTALES NAVIDEÑAS -->
     <section id="sec-galeria" class="max-w-6xl mx-auto px-4 py-10">
       <div class="text-center mb-10">
         <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo II • Postales de Invierno</span>
@@ -769,126 +705,12 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 px-2">
-        <!-- Postal 1 -->
-        <article
-          class="polaroid-card -rotate-2"
-          data-polaroid="0"
-          role="button"
-          tabindex="0"
-        >
-          <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
-            <img
-              src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=700&q=80"
-              alt="Árbol de Navidad iluminado con luces cálidas"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <!-- Ilustración SVG de respaldo garantizado -->
-            <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-950 p-4">
-              <svg viewBox="0 0 200 150" class="w-full h-full">
-                <circle cx="155" cy="30" r="14" fill="#fef08a" opacity="0.85" />
-                <polygon points="100,18 55,125 145,125" fill="#15803d" />
-                <polygon points="100,12 104,22 115,23 107,30 109,40 100,34 91,40 93,30 85,23 96,22" fill="#f5c451" />
-                <circle cx="90" cy="70" r="5" fill="#ef4444" />
-                <circle cx="112" cy="92" r="5" fill="#f5c451" />
-                <circle cx="82" cy="105" r="5" fill="#38bdf8" />
-                <rect x="0" y="125" width="200" height="25" fill="#f8fafc" />
-              </svg>
-            </div>
-          </div>
-          <p class="font-script text-2xl text-slate-800 text-center mt-3">Luces de Nochebuena</p>
-          <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
-        </article>
-
-        <!-- Postal 2 -->
-        <article
-          class="polaroid-card rotate-2"
-          data-polaroid="1"
-          role="button"
-          tabindex="0"
-        >
-          <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
-            <img
-              src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=700&q=80"
-              alt="Regalos navideños envueltos con lazos dorados"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-rose-950 via-red-900 to-amber-950 p-4">
-              <svg viewBox="0 0 200 150" class="w-full h-full">
-                <rect x="55" y="55" width="90" height="70" rx="8" fill="#dc2626" />
-                <rect x="93" y="55" width="14" height="70" fill="#f5c451" />
-                <rect x="55" y="83" width="90" height="14" fill="#f5c451" />
-                <circle cx="88" cy="48" r="12" fill="none" stroke="#fde047" stroke-width="5" />
-                <circle cx="112" cy="48" r="12" fill="none" stroke="#fde047" stroke-width="5" />
-              </svg>
-            </div>
-          </div>
-          <p class="font-script text-2xl text-slate-800 text-center mt-3">Detalles del Corazón</p>
-          <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
-        </article>
-
-        <!-- Postal 3 -->
-        <article
-          class="polaroid-card -rotate-1"
-          data-polaroid="2"
-          role="button"
-          tabindex="0"
-        >
-          <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
-            <img
-              src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=700&q=80"
-              alt="Cabaña nevada bajo el cielo estrellado de invierno"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-cyan-950 p-4">
-              <svg viewBox="0 0 200 150" class="w-full h-full">
-                <polygon points="40,125 85,55 130,125" fill="#1e293b" />
-                <polygon points="95,125 140,65 185,125" fill="#334155" />
-                <rect x="75" y="92" width="50" height="35" fill="#78350f" />
-                <polygon points="70,92 100,72 130,92" fill="#f8fafc" />
-                <rect x="92" y="102" width="16" height="14" fill="#fde047" />
-                <rect x="0" y="125" width="200" height="25" fill="#f1f5f9" />
-              </svg>
-            </div>
-          </div>
-          <p class="font-script text-2xl text-slate-800 text-center mt-3">Calidez en Invierno</p>
-          <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
-        </article>
-
-        <!-- Postal 4 -->
-        <article
-          class="polaroid-card rotate-2"
-          data-polaroid="3"
-          role="button"
-          tabindex="0"
-        >
-          <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
-            <img
-              src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=700&q=80"
-              alt="Fuegos artificiales dorados celebrando el Año Nuevo 2027"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-amber-950 via-slate-950 to-purple-950 p-4">
-              <svg viewBox="0 0 200 150" class="w-full h-full">
-                <circle cx="100" cy="65" r="35" fill="none" stroke="#f5c451" stroke-width="2" stroke-dasharray="4 6" />
-                <circle cx="100" cy="65" r="20" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 4" />
-                <text x="100" y="125" text-anchor="middle" fill="#fde047" font-family="serif" font-size="22" font-weight="bold">2027</text>
-              </svg>
-            </div>
-          </div>
-          <p class="font-script text-2xl text-slate-800 text-center mt-3">Brindis por el 2027</p>
-          <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
-        </article>
+      <div id="polaroids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 px-2">
+        <!-- Se renderizan dinámicamente desde JS -->
       </div>
     </section>
 
-    <!-- =========================================================
-         ETAPA 3: ESTACIÓN DE CARTAS SELLADAS ("CARTAS PARA TI")
-         ========================================================= -->
+    <!-- ETAPA 3: ESTACIÓN DE CARTAS SELLADAS -->
     <section id="sec-cartas" class="max-w-4xl mx-auto px-4 py-12">
       <div class="text-center mb-8">
         <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo III • Correspondencia Especial</span>
@@ -898,54 +720,29 @@
         </p>
       </div>
 
-      <!-- Selector de pestañas de las 4 cartas -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto mb-8">
-        <button
-          type="button"
-          data-letter-tab="0"
-          class="letter-tab active px-3 py-2.5 rounded-xl border border-gold bg-gold text-midnight font-bold text-xs sm:text-sm shadow transition"
-        >
+        <button type="button" data-letter-tab="0" class="letter-tab active px-3 py-2.5 rounded-xl border border-gold bg-gold text-midnight font-bold text-xs sm:text-sm shadow transition">
           ✉️ Carta 1<br /><span class="font-normal opacity-90">Feliz Navidad</span>
         </button>
-        <button
-          type="button"
-          data-letter-tab="1"
-          class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition"
-        >
+        <button type="button" data-letter-tab="1" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
           ✉️ Carta 2<br /><span class="font-normal opacity-80">Gracias 2026</span>
         </button>
-        <button
-          type="button"
-          data-letter-tab="2"
-          class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition"
-        >
+        <button type="button" data-letter-tab="2" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
           ✉️ Carta 3<br /><span class="font-normal opacity-80">Deseos 2027</span>
         </button>
-        <button
-          type="button"
-          data-letter-tab="3"
-          class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition"
-        >
+        <button type="button" data-letter-tab="3" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
           🎟️ Carta 4<br /><span class="font-normal opacity-80">Sorpresa Final</span>
         </button>
       </div>
 
-      <!-- Sobre Interactivo 3D -->
       <div class="envelope-stage">
         <div id="envelope-box" class="envelope-container envelope-open">
           <div class="envelope-flap"></div>
 
-          <!-- Sello de Lacre -->
-          <button
-            id="btn-break-seal"
-            type="button"
-            title="Romper sello y abrir carta"
-            class="wax-seal"
-          >
+          <button id="btn-break-seal" type="button" title="Romper sello y abrir carta" class="wax-seal">
             <span class="font-display font-bold text-crimsonDark text-xl">★</span>
           </button>
 
-          <!-- Hoja de Papel de la Carta -->
           <div id="letter-content-area" class="letter-paper">
             <div class="flex items-center justify-between border-b border-amber-900/15 pb-3 mb-4">
               <span id="letter-date" class="text-xs font-semibold uppercase tracking-widest text-amber-800">
@@ -960,11 +757,8 @@
               ¡Feliz Navidad 2026!
             </h4>
 
-            <div id="letter-body" class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
-              <!-- Contenido dinámico -->
-            </div>
+            <div id="letter-body" class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed"></div>
 
-            <!-- Contenedor especial para el Vale Dorado en Carta 4 -->
             <div id="golden-voucher-box" class="hidden mt-5">
               <div class="golden-ticket text-center">
                 <p class="text-[11px] uppercase tracking-[0.25em] font-bold opacity-80">Pase Oficial • Edición Limitada</p>
@@ -990,18 +784,10 @@
               </div>
 
               <div class="flex items-center gap-2 self-end">
-                <button
-                  id="btn-prev-letter"
-                  type="button"
-                  class="px-3.5 py-2 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 text-xs font-bold transition"
-                >
+                <button id="btn-prev-letter" type="button" class="px-3.5 py-2 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 text-xs font-bold transition">
                   ← Anterior
                 </button>
-                <button
-                  id="btn-next-letter"
-                  type="button"
-                  class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-bold shadow transition"
-                >
+                <button id="btn-next-letter" type="button" class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-bold shadow transition">
                   Siguiente carta →
                 </button>
               </div>
@@ -1011,9 +797,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         ETAPA 4: CIELO DE LOS DESEOS 2026 → 2027 (GRAN FINAL)
-         ========================================================= -->
+    <!-- ETAPA 4: CIELO DE LOS DESEOS 2026 -> 2027 -->
     <section id="sec-2027" class="max-w-4xl mx-auto px-4 pt-8 pb-12">
       <div
         id="sky-stage"
@@ -1031,7 +815,6 @@
           </p>
         </div>
 
-        <!-- Formulario para lanzar farolillo -->
         <div class="relative z-20 max-w-md mx-auto w-full my-8">
           <div class="flex flex-col sm:flex-row gap-2.5">
             <input
@@ -1057,7 +840,6 @@
           </div>
         </div>
 
-        <!-- Botón de Brindis / Fuegos Artificiales -->
         <div class="relative z-20 pt-4 border-t border-white/10 flex flex-col items-center">
           <button
             id="btn-fireworks"
@@ -1073,24 +855,15 @@
       </div>
     </section>
 
-    <footer class="text-center text-xs text-slate-400 px-4 pt-4">
+    <footer id="page-footer" class="text-center text-xs text-slate-400 px-4 pt-4 select-none">
       Hecho con magia navideña para celebrar el cierre del <strong class="text-gold">2026</strong> y el inicio del <strong class="text-gold">2027</strong> ✨
     </footer>
   </main>
 
-  <!-- =========================================================
-       MODAL: VISTA AMPLIADA DE POSTAL POLAROID
-       ========================================================= -->
-  <div
-    id="polaroid-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-  >
+  <!-- MODAL: VISTA AMPLIADA DE POSTAL POLAROID -->
+  <div id="polaroid-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-parchment text-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-gold relative animate-[fadeInUp_0.3s_ease]">
-      <button
-        id="close-polaroid-modal"
-        type="button"
-        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center"
-      >
+      <button id="close-polaroid-modal" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center">
         ✕
       </button>
       <div id="modal-polaroid-img-wrap" class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 mb-4"></div>
@@ -1099,99 +872,195 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL: PERSONALIZAR REGALO (NOMBRES Y VALE)
-       ========================================================= -->
-  <div
-    id="customize-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-  >
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 text-white relative">
-      <button
-        id="close-customize-modal"
-        type="button"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center"
-      >
+  <!-- MODAL: ESTUDIO DE PERSONALIZACIÓN Y ENTREGA -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl max-w-xl w-full p-6 text-white relative my-8">
+      <button id="close-customize-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
         ✕
       </button>
 
-      <h4 class="font-display text-xl font-bold text-gold mb-1">✏️ Personalizar Regalo</h4>
+      <h4 class="font-display text-xl font-bold text-gold mb-1">✏️ Estudio de Personalización</h4>
       <p class="text-xs text-slate-300 mb-4">
-        Adapta los nombres y el vale sorpresa antes de compartir o mostrar esta página.
+        Configura el pedido del cliente, guarda en este dispositivo y copia el enlace listo para enviar por WhatsApp.
       </p>
 
-      <form id="customize-form" class="space-y-3.5 text-sm">
-        <div>
-          <label class="block text-xs text-amber-200 mb-1">¿Para quién es este regalo?</label>
-          <input
-            id="input-recipient"
-            type="text"
-            maxlength="35"
-            placeholder="Ej: María, Mi Mejor Amigo, Familia..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold"
-          />
+      <form id="customize-form" class="space-y-4 text-sm max-h-[75vh] overflow-y-auto pr-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">¿Para quién es este regalo?</label>
+            <input id="input-recipient" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">Firma (De parte de):</label>
+            <input id="input-sender" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs text-amber-200 mb-1">Tu firma (De parte de):</label>
-          <input
-            id="input-sender"
-            type="text"
-            maxlength="35"
-            placeholder="Ej: Carlos, Tu familia, Con cariño..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold"
-          />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">Título del Vale (Carta 4):</label>
+            <input id="input-voucher" type="text" maxlength="55" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">Descripción del Vale:</label>
+            <input id="input-voucher-desc" type="text" maxlength="110" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs text-amber-200 mb-1">Título del Vale Sorpresa (Carta 4):</label>
-          <input
-            id="input-voucher"
-            type="text"
-            maxlength="55"
-            placeholder="Ej: VALE POR UNA CENA ESPECIAL EN 2027"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold"
-          />
+        <!-- Personalizar las 4 postales Polaroid -->
+        <div class="pt-2 border-t border-white/10">
+          <p class="text-xs font-bold uppercase tracking-wider text-gold mb-2">📸 Postales Polaroid (Fotos y Dedicatorias)</p>
+          <div id="polaroid-editors" class="space-y-3"></div>
         </div>
 
-        <div class="pt-2 flex justify-end gap-2">
-          <button
-            type="button"
-            id="cancel-customize"
-            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold"
-          >
-            Cancelar
+        <!-- Enlace compartible generado -->
+        <div class="pt-3 border-t border-white/10 bg-midnight/80 p-3 rounded-xl">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-bold text-emerald-300">🔗 Enlace listo para entregar al cliente:</span>
+            <button type="button" id="btn-copy-share-link" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              Copiar enlace
+            </button>
+          </div>
+          <input id="share-link-output" type="text" readonly class="w-full px-2.5 py-1.5 rounded bg-black/50 border border-white/15 text-[11px] text-slate-300 select-all" />
+          <p id="copy-feedback" class="text-[11px] text-emerald-400 mt-1 hidden">✅ ¡Enlace copiado! Ya puedes enviárselo por WhatsApp.</p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap justify-between gap-2">
+          <button type="button" id="btn-reset-defaults" class="px-3 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold">
+            Restaurar plantilla base
           </button>
-          <button
-            type="submit"
-            class="px-5 py-2 rounded-xl bg-gold text-midnight font-bold text-xs shadow hover:brightness-110"
-          >
-            Guardar Cambios ✨
-          </button>
+          <div class="flex gap-2">
+            <button type="button" id="cancel-customize" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
+              Cerrar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gold text-midnight font-bold text-xs shadow hover:brightness-110">
+              Guardar y Actualizar ✨
+            </button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================
-       LÓGICA JAVASCRIPT (AUDIO WEB API, PARTÍCULAS E INTERACCIÓN)
-       ========================================================= -->
   <script>
     (function () {
       'use strict';
 
-      /* ---------------------------------------------------------
-         1. DATOS DEL REGALO (ESFERAS, POSTALES Y 4 CARTAS)
-         --------------------------------------------------------- */
+      const STORAGE_KEY = 'liroy_navidad_config_v2';
+
+      const defaultPolaroids = [
+        {
+          title: 'Luces de Nochebuena',
+          img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
+          desc: 'Así como estas luces brillan en medio de la noche de diciembre, deseo que tu vida brille con luz propia durante todo el 2027.',
+        },
+        {
+          title: 'Detalles del Corazón',
+          img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
+          desc: 'Los mejores obsequios no se miden por su tamaño, sino por el tiempo, el pensamiento y el cariño con el que fueron preparados para ti.',
+        },
+        {
+          title: 'Calidez en Invierno',
+          img: 'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80',
+          desc: 'Aunque afuera haga frío, siempre habrá un refugio cálido en los buenos recuerdos y en las personas que te aprecian de verdad.',
+        },
+        {
+          title: 'Brindis por el 2027',
+          img: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80',
+          desc: '¡Salud por lo vivido en 2026 y por las 365 nuevas páginas en blanco que están a punto de comenzar en el 2027!',
+        },
+      ];
+
       const state = {
         recipient: 'Alguien Muy Especial',
         sender: 'Quien siempre te desea lo mejor ✨',
         voucherTitle: 'VALE POR UNA CENA O SALIDA ESPECIAL',
+        voucherDesc: 'Canjeable en cualquier momento del 2027 por risas, buena compañía y un momento inolvidable.',
+        polaroids: JSON.parse(JSON.stringify(defaultPolaroids)),
         currentLetter: 0,
         discoveredOrnaments: new Set(),
         lanternsLaunched: 0,
         musicPlaying: false,
+        clientViewMode: false,
       };
+
+      function encodeSharePayload() {
+        const compact = {
+          r: state.recipient,
+          s: state.sender,
+          vt: state.voucherTitle,
+          vd: state.voucherDesc,
+          p: state.polaroids.map((item) => ({
+            t: item.title,
+            i: item.img.startsWith('data:') ? '' : item.img,
+            d: item.desc,
+          })),
+        };
+        const json = JSON.stringify(compact);
+        return btoa(unescape(encodeURIComponent(json)));
+      }
+
+      function decodeSharePayload(encoded) {
+        try {
+          const json = decodeURIComponent(escape(atob(encoded)));
+          const data = JSON.parse(json);
+          if (data.r) state.recipient = data.r;
+          if (data.s) state.sender = data.s;
+          if (data.vt) state.voucherTitle = data.vt;
+          if (data.vd) state.voucherDesc = data.vd;
+          if (Array.isArray(data.p) && data.p.length === 4) {
+            state.polaroids = data.p.map((item, idx) => ({
+              title: item.t || defaultPolaroids[idx].title,
+              img: item.i || defaultPolaroids[idx].img,
+              desc: item.d || defaultPolaroids[idx].desc,
+            }));
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function loadSavedConfig() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#regalo=')) {
+          const payload = hash.slice('#regalo='.length);
+          if (decodeSharePayload(payload)) {
+            state.clientViewMode = true;
+            return;
+          }
+        }
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          try {
+            const saved = JSON.parse(raw);
+            if (saved.recipient) state.recipient = saved.recipient;
+            if (saved.sender) state.sender = saved.sender;
+            if (saved.voucherTitle) state.voucherTitle = saved.voucherTitle;
+            if (saved.voucherDesc) state.voucherDesc = saved.voucherDesc;
+            if (Array.isArray(saved.polaroids) && saved.polaroids.length === 4) {
+              state.polaroids = saved.polaroids;
+            }
+          } catch (_) {}
+        }
+      }
+
+      function saveConfig() {
+        const toSave = {
+          recipient: state.recipient,
+          sender: state.sender,
+          voucherTitle: state.voucherTitle,
+          voucherDesc: state.voucherDesc,
+          polaroids: state.polaroids,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      }
+
+      function buildShareUrl() {
+        const base = window.location.href.split('#')[0];
+        return `${base}#regalo=${encodeSharePayload()}`;
+      }
 
       const ornamentsData = [
         {
@@ -1223,29 +1092,6 @@
           title: 'Prosperidad y Abundancia',
           emoji: '✨',
           text: 'Que nunca falten las oportunidades, los éxitos merecidos y la alegría de ver florecer todo aquello por lo que tanto trabajas.',
-        },
-      ];
-
-      const polaroidsData = [
-        {
-          title: 'Luces de Nochebuena',
-          img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
-          desc: 'Así como estas luces brillan en medio de la noche de diciembre, deseo que tu vida brille con luz propia durante todo el 2027.',
-        },
-        {
-          title: 'Detalles del Corazón',
-          img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
-          desc: 'Los mejores obsequios no se miden por su tamaño, sino por el tiempo, el pensamiento y el cariño con el que fueron preparados para ti.',
-        },
-        {
-          title: 'Calidez en Invierno',
-          img: 'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80',
-          desc: 'Aunque afuera haga frío, siempre habrá un refugio cálido en los buenos recuerdos y en las personas que te aprecian de verdad.',
-        },
-        {
-          title: 'Brindis por el 2027',
-          img: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80',
-          desc: '¡Salud por lo vivido en 2026 y por las 365 nuevas páginas en blanco que están a punto de comenzar en el 2027!',
         },
       ];
 
@@ -1296,13 +1142,9 @@
         ];
       }
 
-      /* ---------------------------------------------------------
-         2. SINTETIZADOR DE MÚSICA NAVIDEÑA (WEB AUDIO API)
-         --------------------------------------------------------- */
+      /* AUDIO WEB API */
       let audioCtx = null;
       let melodyTimer = null;
-
-      // Notas de "Noche de Paz / Caja Musical" en Hz
       const musicBoxNotes = [
         { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.22 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.75 },
         { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.22 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.75 },
@@ -1314,13 +1156,9 @@
       function initAudio() {
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-          }
+          if (AudioContextClass) audioCtx = new AudioContextClass();
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       }
 
       function playChimeTone(freq, duration = 0.5, volume = 0.08) {
@@ -1329,22 +1167,16 @@
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now);
-
           gain.gain.setValueAtTime(0.0001, now);
           gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
-
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-
           osc.start(now);
           osc.stop(now + duration + 0.65);
-        } catch (e) {
-          // Ignorar silenciosamente si el navegador bloquea audio
-        }
+        } catch (_) {}
       }
 
       function playSparkleSfx() {
@@ -1359,7 +1191,6 @@
         state.musicPlaying = true;
         updateMusicUI();
         if (melodyTimer) clearInterval(melodyTimer);
-
         const playStep = () => {
           if (!state.musicPlaying) return;
           const n = musicBoxNotes[noteIdx % musicBoxNotes.length];
@@ -1380,28 +1211,16 @@
       }
 
       function updateMusicUI() {
-        const icon = document.getElementById('music-icon');
-        const label = document.getElementById('music-label');
-        if (state.musicPlaying) {
-          icon.textContent = '🎵';
-          label.textContent = 'Sonando';
-        } else {
-          icon.textContent = '🔇';
-          label.textContent = 'Música';
-        }
+        document.getElementById('music-icon').textContent = state.musicPlaying ? '🎵' : '🔇';
+        document.getElementById('music-label').textContent = state.musicPlaying ? 'Sonando' : 'Música';
       }
 
       document.getElementById('btn-music').addEventListener('click', () => {
-        if (state.musicPlaying) {
-          stopMusicLoop();
-        } else {
-          startMusicLoop();
-        }
+        if (state.musicPlaying) stopMusicLoop();
+        else startMusicLoop();
       });
 
-      /* ---------------------------------------------------------
-         3. MOTOR CANVAS: NIEVE, ESTRELLAS Y FUEGOS ARTIFICIALES
-         --------------------------------------------------------- */
+      /* CANVAS: NIEVE Y FUEGOS ARTIFICIALES */
       const canvas = document.getElementById('magic-canvas');
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = window.innerWidth);
@@ -1428,8 +1247,7 @@
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
           const speed = Math.random() * 5.2 + 1.8;
           bursts.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             r: Math.random() * 2.8 + 1.4,
@@ -1442,40 +1260,26 @@
 
       function animateCanvas() {
         ctx.clearRect(0, 0, width, height);
-
-        // Dibujar nieve
         for (let i = 0; i < snowflakes.length; i++) {
           const s = snowflakes[i];
           s.y += s.speedY;
           s.x += s.drift + Math.sin(s.y * 0.012) * 0.35;
-
-          if (s.y > height + 8) {
-            s.y = -8;
-            s.x = Math.random() * width;
-          }
+          if (s.y > height + 8) { s.y = -8; s.x = Math.random() * width; }
           if (s.x > width + 8) s.x = -8;
           if (s.x < -8) s.x = width + 8;
-
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
           ctx.fill();
         }
-
-        // Dibujar chispas / fuegos artificiales
         for (let i = bursts.length - 1; i >= 0; i--) {
           const p = bursts[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.06; // gravedad suave
+          p.vy += 0.06;
           p.vx *= 0.985;
           p.life -= p.decay;
-
-          if (p.life <= 0) {
-            bursts.splice(i, 1);
-            continue;
-          }
-
+          if (p.life <= 0) { bursts.splice(i, 1); continue; }
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
           ctx.fillStyle = p.color;
@@ -1483,13 +1287,10 @@
           ctx.fill();
           ctx.globalAlpha = 1;
         }
-
         requestAnimationFrame(animateCanvas);
       }
 
-      /* ---------------------------------------------------------
-         4. ETAPA 1: ABRIR EL REGALO
-         --------------------------------------------------------- */
+      /* ETAPA 1: ABRIR REGALO */
       const giftBox = document.getElementById('gift-box');
       const btnOpenGift = document.getElementById('btn-open-gift');
       const stageIntro = document.getElementById('stage-intro');
@@ -1499,18 +1300,12 @@
       function openGiftExperience() {
         if (giftOpened) return;
         giftOpened = true;
-
-        // Encender música navideña automáticamente tras la interacción del usuario
-        if (!state.musicPlaying) {
-          startMusicLoop();
-        }
+        if (!state.musicPlaying) startMusicLoop();
         playSparkleSfx();
-
         giftBox.classList.add('gift-opened');
         const rect = giftBox.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-
         spawnBurst(cx, cy, 65);
         setTimeout(() => spawnBurst(cx - 80, cy - 40, 40), 220);
         setTimeout(() => spawnBurst(cx + 80, cy - 40, 40), 360);
@@ -1533,9 +1328,7 @@
       });
       btnOpenGift.addEventListener('click', openGiftExperience);
 
-      /* ---------------------------------------------------------
-         5. ETAPA 2A: ÁRBOL DE NAVIDAD INTERACTIVO
-         --------------------------------------------------------- */
+      /* ETAPA 2A: ÁRBOL INTERACTIVO */
       let activeOrnamentIndex = 0;
       const ornamentBtns = document.querySelectorAll('.ornament-btn');
 
@@ -1543,17 +1336,12 @@
         activeOrnamentIndex = idx;
         const data = ornamentsData[idx];
         state.discoveredOrnaments.add(idx);
-
-        ornamentBtns.forEach((btn, i) => {
-          btn.classList.toggle('active', i === idx);
-        });
-
+        ornamentBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
         document.getElementById('ornament-counter').textContent = state.discoveredOrnaments.size;
         document.getElementById('ornament-badge').textContent = `✨ Esfera #${idx + 1} de 6`;
         document.getElementById('ornament-emoji').textContent = data.emoji;
         document.getElementById('ornament-title').textContent = data.title;
         document.getElementById('ornament-text').textContent = data.text;
-
         playSparkleSfx();
       }
 
@@ -1566,36 +1354,43 @@
       });
 
       document.getElementById('btn-next-ornament').addEventListener('click', () => {
-        const next = (activeOrnamentIndex + 1) % ornamentsData.length;
-        selectOrnament(next);
+        selectOrnament((activeOrnamentIndex + 1) % ornamentsData.length);
       });
 
-      /* ---------------------------------------------------------
-         6. ETAPA 2B: GALERÍA DE POSTALES POLAROID
-         --------------------------------------------------------- */
+      /* ETAPA 2B: GALERÍA POLAROID DINÁMICA */
+      const polaroidsGrid = document.getElementById('polaroids-grid');
       const polaroidModal = document.getElementById('polaroid-modal');
       const modalImgWrap = document.getElementById('modal-polaroid-img-wrap');
       const modalTitle = document.getElementById('modal-polaroid-title');
       const modalDesc = document.getElementById('modal-polaroid-desc');
 
-      document.querySelectorAll('.polaroid-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const idx = Number(card.getAttribute('data-polaroid'));
-          const item = polaroidsData[idx];
-          modalTitle.textContent = item.title;
-          modalDesc.textContent = item.desc;
+      const rotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-2'];
 
-          // Clonar contenido visual de la tarjeta para garantizar el mismo fallback SVG si aplica
-          const visualClone = card.querySelector('div').cloneNode(true);
-          visualClone.className = 'w-full h-full';
-          modalImgWrap.innerHTML = '';
-          modalImgWrap.appendChild(visualClone);
-
-          polaroidModal.classList.remove('hidden');
-          polaroidModal.classList.add('flex');
-          playSparkleSfx();
+      function renderPolaroids() {
+        polaroidsGrid.innerHTML = '';
+        state.polaroids.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = `polaroid-card ${rotations[idx % rotations.length]}`;
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.innerHTML = `
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
+              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-2xl text-slate-800 text-center mt-3">${item.title}</p>
+            <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
+          `;
+          card.addEventListener('click', () => {
+            modalTitle.textContent = item.title;
+            modalDesc.textContent = item.desc;
+            modalImgWrap.innerHTML = `<img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />`;
+            polaroidModal.classList.remove('hidden');
+            polaroidModal.classList.add('flex');
+            playSparkleSfx();
+          });
+          polaroidsGrid.appendChild(card);
         });
-      });
+      }
 
       function closePolaroidModal() {
         polaroidModal.classList.add('hidden');
@@ -1607,9 +1402,7 @@
         if (e.target === polaroidModal) closePolaroidModal();
       });
 
-      /* ---------------------------------------------------------
-         7. ETAPA 3: ESTACIÓN DE 4 CARTAS SELLADAS
-         --------------------------------------------------------- */
+      /* ETAPA 3: 4 CARTAS */
       const envelopeBox = document.getElementById('envelope-box');
       const letterTabs = document.querySelectorAll('.letter-tab');
 
@@ -1640,6 +1433,7 @@
         if (item.hasVoucher) {
           voucherBox.classList.remove('hidden');
           document.getElementById('voucher-title-display').textContent = state.voucherTitle;
+          document.getElementById('voucher-desc-display').textContent = state.voucherDesc;
         } else {
           voucherBox.classList.add('hidden');
         }
@@ -1647,7 +1441,6 @@
         if (startOpen) {
           envelopeBox.classList.add('envelope-open');
         } else {
-          // Cerrar brevemente el sobre con sello de lacre para que el usuario sienta que abre una carta nueva
           envelopeBox.classList.remove('envelope-open');
           setTimeout(() => {
             envelopeBox.classList.add('envelope-open');
@@ -1658,8 +1451,7 @@
 
       letterTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const idx = Number(tab.getAttribute('data-letter-tab'));
-          renderLetter(idx, false);
+          renderLetter(Number(tab.getAttribute('data-letter-tab')), false);
         });
       });
 
@@ -1669,18 +1461,14 @@
       });
 
       document.getElementById('btn-prev-letter').addEventListener('click', () => {
-        const prev = (state.currentLetter - 1 + 4) % 4;
-        renderLetter(prev, false);
+        renderLetter((state.currentLetter - 1 + 4) % 4, false);
       });
 
       document.getElementById('btn-next-letter').addEventListener('click', () => {
-        const next = (state.currentLetter + 1) % 4;
-        renderLetter(next, false);
+        renderLetter((state.currentLetter + 1) % 4, false);
       });
 
-      /* ---------------------------------------------------------
-         8. ETAPA 4: FAROLILLOS DE DESEOS Y FUEGOS ARTIFICIALES 2027
-         --------------------------------------------------------- */
+      /* ETAPA 4: FAROLILLOS Y FUEGOS ARTIFICIALES */
       const skyStage = document.getElementById('sky-stage');
       const wishInput = document.getElementById('wish-input');
 
@@ -1689,22 +1477,15 @@
         const lantern = document.createElement('div');
         lantern.className = 'sky-lantern';
         lantern.textContent = cleanText;
-
-        // Desplazamiento horizontal aleatorio suave
         const offset = Math.floor(Math.random() * 200) - 100;
         lantern.style.left = `calc(50% + ${offset}px)`;
-
         skyStage.appendChild(lantern);
         state.lanternsLaunched++;
         document.getElementById('lantern-count-msg').textContent =
           `✨ Has elevado ${state.lanternsLaunched} ${state.lanternsLaunched === 1 ? 'deseo' : 'deseos'} al cielo del 2027.`;
-
         playSparkleSfx();
         spawnBurst(width / 2 + offset, height * 0.65, 28);
-
-        setTimeout(() => {
-          lantern.remove();
-        }, 6600);
+        setTimeout(() => lantern.remove(), 6600);
       }
 
       document.getElementById('btn-launch-lantern').addEventListener('click', () => {
@@ -1720,9 +1501,7 @@
       });
 
       document.querySelectorAll('.quick-wish').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          launchSkyLantern(btn.textContent);
-        });
+        btn.addEventListener('click', () => launchSkyLantern(btn.textContent));
       });
 
       function triggerGrandFireworks() {
@@ -1743,40 +1522,95 @@
       }
 
       document.getElementById('btn-fireworks').addEventListener('click', triggerGrandFireworks);
-
       skyStage.addEventListener('click', (e) => {
         if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
         spawnBurst(e.clientX, e.clientY, 32);
       });
 
-      /* ---------------------------------------------------------
-         9. MODAL DE PERSONALIZACIÓN
-         --------------------------------------------------------- */
+      /* ESTUDIO DE PERSONALIZACIÓN */
       const customizeModal = document.getElementById('customize-modal');
+      const btnCustomize = document.getElementById('btn-customize');
+      const polaroidEditors = document.getElementById('polaroid-editors');
 
       function applyPersonalization() {
         document.getElementById('display-recipient-intro').textContent = state.recipient;
         document.getElementById('display-recipient-hero').textContent = state.recipient;
+        renderPolaroids();
         renderLetter(state.currentLetter, true);
       }
 
-      document.getElementById('btn-customize').addEventListener('click', () => {
+      function openCustomizeModal() {
         document.getElementById('input-recipient').value = state.recipient;
         document.getElementById('input-sender').value = state.sender;
         document.getElementById('input-voucher').value = state.voucherTitle;
+        document.getElementById('input-voucher-desc').value = state.voucherDesc;
+
+        polaroidEditors.innerHTML = '';
+        state.polaroids.forEach((p, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-midnight/70 border border-white/10 space-y-2';
+          row.innerHTML = `
+            <div class="text-xs font-bold text-amber-200">Postal #${idx + 1}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" data-p-title="${idx}" value="${p.title}" placeholder="Título postal"
+                class="px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
+              <input type="text" data-p-img="${idx}" value="${p.img.startsWith('data:') ? '' : p.img}" placeholder="URL de imagen (o sube abajo)"
+                class="px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" accept="image/*" data-p-file="${idx}" class="text-[11px] text-slate-300" />
+            </div>
+            <input type="text" data-p-desc="${idx}" value="${p.desc}" placeholder="Dedicatoria de la postal"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
+          `;
+          polaroidEditors.appendChild(row);
+        });
+
+        // Permitir subir foto local desde galería/PC
+        polaroidEditors.querySelectorAll('input[type="file"]').forEach((fileInput) => {
+          fileInput.addEventListener('change', (ev) => {
+            const idx = Number(fileInput.getAttribute('data-p-file'));
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.polaroids[idx].img = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        document.getElementById('share-link-output').value = buildShareUrl();
+        document.getElementById('copy-feedback').classList.add('hidden');
         customizeModal.classList.remove('hidden');
         customizeModal.classList.add('flex');
-      });
+      }
 
       function closeCustomizeModal() {
         customizeModal.classList.add('hidden');
         customizeModal.classList.remove('flex');
       }
 
+      btnCustomize.addEventListener('click', openCustomizeModal);
       document.getElementById('close-customize-modal').addEventListener('click', closeCustomizeModal);
       document.getElementById('cancel-customize').addEventListener('click', closeCustomizeModal);
       customizeModal.addEventListener('click', (e) => {
         if (e.target === customizeModal) closeCustomizeModal();
+      });
+
+      // Acceso oculto en el footer por si se abrió en modo cliente
+      document.getElementById('page-footer').addEventListener('dblclick', openCustomizeModal);
+
+      document.getElementById('btn-copy-share-link').addEventListener('click', () => {
+        const shareInput = document.getElementById('share-link-output');
+        shareInput.select();
+        navigator.clipboard?.writeText(shareInput.value);
+        document.getElementById('copy-feedback').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        window.location.href = window.location.href.split('#')[0];
       });
 
       document.getElementById('customize-form').addEventListener('submit', (e) => {
@@ -1784,20 +1618,34 @@
         const r = document.getElementById('input-recipient').value.trim();
         const s = document.getElementById('input-sender').value.trim();
         const v = document.getElementById('input-voucher').value.trim();
+        const vd = document.getElementById('input-voucher-desc').value.trim();
 
         if (r) state.recipient = r;
         if (s) state.sender = s;
         if (v) state.voucherTitle = v;
+        if (vd) state.voucherDesc = vd;
 
+        state.polaroids.forEach((p, idx) => {
+          const tVal = polaroidEditors.querySelector(`[data-p-title="${idx}"]`).value.trim();
+          const imgVal = polaroidEditors.querySelector(`[data-p-img="${idx}"]`).value.trim();
+          const dVal = polaroidEditors.querySelector(`[data-p-desc="${idx}"]`).value.trim();
+          if (tVal) p.title = tVal;
+          if (imgVal) p.img = imgVal;
+          if (dVal) p.desc = dVal;
+        });
+
+        saveConfig();
         applyPersonalization();
-        closeCustomizeModal();
+        document.getElementById('share-link-output').value = buildShareUrl();
         playSparkleSfx();
       });
 
-      /* ---------------------------------------------------------
-         10. INICIO AL CARGAR LA VENTANA
-         --------------------------------------------------------- */
       window.onload = function () {
+        loadSavedConfig();
+        if (state.clientViewMode) {
+          btnCustomize.classList.add('hidden');
+        }
+        applyPersonalization();
         animateCanvas();
       };
     })();
