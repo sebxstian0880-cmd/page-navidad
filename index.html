@@ -116,10 +116,7 @@
       100% { opacity: 1; transform: scale(1.08); }
     }
 
-    /* ETAPA 1: CAJA DE REGALO 3D */
-    .gift-stage {
-      perspective: 1100px;
-    }
+    .gift-stage { perspective: 1100px; }
 
     .gift-box-wrapper {
       position: relative;
@@ -131,9 +128,7 @@
       transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .gift-box-wrapper:hover {
-      transform: scale(1.06) translateY(-6px);
-    }
+    .gift-box-wrapper:hover { transform: scale(1.06) translateY(-6px); }
 
     @keyframes floatGift {
       0%, 100% { transform: translateY(0px) rotate(-1deg); }
@@ -239,20 +234,9 @@
       transition: all 0.8s ease;
     }
 
-    .gift-opened .gift-lid {
-      transform: translateY(-130px) rotate(-24deg) scale(0.95);
-      opacity: 0;
-    }
-
-    .gift-opened .gift-bow {
-      transform: translateX(-50%) translateY(-170px) rotate(32deg) scale(0.8);
-      opacity: 0;
-    }
-
-    .gift-opened .gift-glow-core {
-      opacity: 1;
-      transform: translateX(-50%) scale(2.4);
-    }
+    .gift-opened .gift-lid { transform: translateY(-130px) rotate(-24deg) scale(0.95); opacity: 0; }
+    .gift-opened .gift-bow { transform: translateX(-50%) translateY(-170px) rotate(32deg) scale(0.8); opacity: 0; }
+    .gift-opened .gift-glow-core { opacity: 1; transform: translateX(-50%) scale(2.4); }
 
     .glass-card {
       background: linear-gradient(145deg, rgba(16, 42, 48, 0.72), rgba(7, 20, 26, 0.86));
@@ -300,9 +284,7 @@
       z-index: 10;
     }
 
-    .envelope-stage {
-      perspective: 1200px;
-    }
+    .envelope-stage { perspective: 1200px; }
 
     .envelope-container {
       position: relative;
@@ -329,10 +311,7 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
-    .envelope-open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
+    .envelope-open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
 
     .wax-seal {
       position: absolute;
@@ -353,9 +332,7 @@
       transition: transform 0.35s ease, opacity 0.45s ease;
     }
 
-    .wax-seal:hover {
-      transform: translateX(-50%) scale(1.1);
-    }
+    .wax-seal:hover { transform: translateX(-50%) scale(1.1); }
 
     .envelope-open .wax-seal {
       opacity: 0;
@@ -443,9 +420,7 @@
       z-index: 30;
     }
 
-    .fade-in-up {
-      animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .fade-in-up { animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(28px); }
@@ -480,7 +455,7 @@
     <button
       id="btn-customize"
       type="button"
-      title="Personalizar nombres, fotos y enlace"
+      title="Personalizar página o enviar a WhatsApp"
       class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-midnight/80 hover:bg-pine border border-gold/40 text-goldLight text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition active:scale-95"
     >
       <span>✏️</span>
@@ -546,14 +521,16 @@
   <!-- CONTENIDO PRINCIPAL DESBLOQUEADO -->
   <main id="main-experience" class="hidden relative z-20 pb-24">
 
-    <nav class="sticky top-3 z-40 max-w-fit mx-auto px-3 py-1.5 rounded-full bg-midnight/85 border border-gold/30 backdrop-blur-md shadow-xl flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
-      <a href="#sec-arbol" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">🎄 Árbol</a>
-      <a href="#sec-galeria" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">📸 Postales</a>
-      <a href="#sec-cartas" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">💌 Cartas (4)</a>
-      <a href="#sec-2027" class="px-3 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition">🎆 2027</a>
+    <nav class="sticky top-3 z-40 max-w-fit mx-auto px-3 py-1.5 rounded-full bg-midnight/85 border border-gold/30 backdrop-blur-md shadow-xl flex items-center gap-1 sm:gap-2 text-xs sm:text-sm overflow-x-auto">
+      <a href="#sec-arbol" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🎄 Árbol</a>
+      <a href="#sec-galeria" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">📸 Postales</a>
+      <a href="#sec-cartas" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">💌 Cartas</a>
+      <a href="#sec-album" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🗂️ Álbum</a>
+      <a href="#sec-2027" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🎆 2027</a>
     </nav>
 
-    <header class="max-w-4xl mx-auto px-4 pt-14 pb-10 text-center fade-in-up">
+    <!-- HERO Y CONTADOR REGRESIVO 2027 -->
+    <header class="max-w-4xl mx-auto px-4 pt-14 pb-8 text-center fade-in-up">
       <p class="font-script text-3xl sm:text-4xl text-gold mb-2">¡Feliz Navidad y Próspero Año Nuevo!</p>
       <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-wide leading-tight">
         Despidiendo el <span class="text-gold">2026</span>,<br />
@@ -562,9 +539,28 @@
       <p class="mt-4 text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Este regalo no viene en una caja de cartón, sino en pequeños momentos interactivos pensados para sacarte una sonrisa hoy, <span id="display-recipient-hero" class="text-gold font-semibold">querida persona especial</span>.
       </p>
+
+      <div class="mt-8 inline-grid grid-cols-4 gap-2 sm:gap-4 p-3 sm:p-4 rounded-2xl glass-card">
+        <div class="px-2 sm:px-4">
+          <div id="cd-days" class="font-display text-xl sm:text-3xl font-extrabold text-gold">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Días</div>
+        </div>
+        <div class="px-2 sm:px-4 border-l border-white/10">
+          <div id="cd-hours" class="font-display text-xl sm:text-3xl font-extrabold text-white">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Horas</div>
+        </div>
+        <div class="px-2 sm:px-4 border-l border-white/10">
+          <div id="cd-mins" class="font-display text-xl sm:text-3xl font-extrabold text-white">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Minutos</div>
+        </div>
+        <div class="px-2 sm:px-4 border-l border-white/10">
+          <div id="cd-secs" class="font-display text-xl sm:text-3xl font-extrabold text-amber-300">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Segundos</div>
+        </div>
+      </div>
     </header>
 
-    <!-- ETAPA 2A: ÁRBOL DE NAVIDAD INTERACTIVO -->
+    <!-- CAPÍTULO I: ÁRBOL DE NAVIDAD INTERACTIVO -->
     <section id="sec-arbol" class="max-w-5xl mx-auto px-4 py-10">
       <div class="glass-card rounded-3xl p-6 sm:p-10">
         <div class="text-center mb-8">
@@ -695,7 +691,7 @@
       </div>
     </section>
 
-    <!-- ETAPA 2B: GALERÍA DE POSTALES NAVIDEÑAS -->
+    <!-- CAPÍTULO II: GALERÍA DE POSTALES NAVIDEÑAS -->
     <section id="sec-galeria" class="max-w-6xl mx-auto px-4 py-10">
       <div class="text-center mb-10">
         <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo II • Postales de Invierno</span>
@@ -705,12 +701,10 @@
         </p>
       </div>
 
-      <div id="polaroids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 px-2">
-        <!-- Se renderizan dinámicamente desde JS -->
-      </div>
+      <div id="polaroids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 px-2"></div>
     </section>
 
-    <!-- ETAPA 3: ESTACIÓN DE CARTAS SELLADAS -->
+    <!-- CAPÍTULO III: ESTACIÓN DE CARTAS SELLADAS -->
     <section id="sec-cartas" class="max-w-4xl mx-auto px-4 py-12">
       <div class="text-center mb-8">
         <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo III • Correspondencia Especial</span>
@@ -797,7 +791,65 @@
       </div>
     </section>
 
-    <!-- ETAPA 4: CIELO DE LOS DESEOS 2026 -> 2027 -->
+    <!-- CAPÍTULO IV: CARPETA / ÁLBUM DE RECUERDOS EN LA PÁGINA -->
+    <section id="sec-album" class="max-w-5xl mx-auto px-4 py-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo IV • Carpeta Guardada en la Página</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">🗂️ Álbum de Recuerdos</h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+            Todo lo que agregues aquí (imagen + nota) se guarda en esta carpeta dentro de la página para que no se pierda al actualizar.
+          </p>
+        </div>
+
+        <!-- Agregar recuerdo directo al álbum de la página -->
+        <div class="max-w-2xl mx-auto bg-midnight/75 border border-gold/25 rounded-2xl p-4 sm:p-5 mb-8 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-gold">➕ Guardar nuevo recuerdo en el álbum</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              id="album-title-input"
+              type="text"
+              maxlength="45"
+              placeholder="Título del recuerdo (Ej: Noche de risas)"
+              class="px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+            />
+            <input
+              id="album-img-input"
+              type="text"
+              placeholder="URL de imagen (opcional)"
+              class="px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+            />
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <input
+              id="album-file-input"
+              type="file"
+              accept="image/*"
+              class="text-xs text-slate-300"
+            />
+            <button
+              id="btn-add-album-item"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-gold text-midnight font-bold text-sm shadow hover:brightness-110 transition active:scale-95 whitespace-nowrap"
+            >
+              Guardar en el Álbum
+            </button>
+          </div>
+          <textarea
+            id="album-note-input"
+            rows="2"
+            maxlength="180"
+            placeholder="Escribe aquí qué significa este recuerdo..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+          ></textarea>
+        </div>
+
+        <!-- Carpetas / tarjetas guardadas en la página -->
+        <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO V: CIELO DE LOS DESEOS 2026 -> 2027 -->
     <section id="sec-2027" class="max-w-4xl mx-auto px-4 pt-8 pb-12">
       <div
         id="sky-stage"
@@ -805,7 +857,7 @@
       >
         <div>
           <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest mb-3">
-            Capítulo IV • Gran Final 2026 → 2027
+            Capítulo V • Gran Final 2026 → 2027
           </span>
           <h3 class="font-display text-2xl sm:text-4xl font-bold text-white">
             Lanza tu Deseo al Cielo del <span class="text-gold">2027</span>
@@ -872,73 +924,99 @@
     </div>
   </div>
 
-  <!-- MODAL: ESTUDIO DE PERSONALIZACIÓN Y ENTREGA -->
+  <!-- MODAL ORDENADO: SEPARADO EN [1. GUARDADO EN LA PÁGINA] Y [2. ENVIAR A WHATSAPP] -->
   <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="glass-card rounded-2xl max-w-xl w-full p-6 text-white relative my-8">
       <button id="close-customize-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
         ✕
       </button>
 
-      <h4 class="font-display text-xl font-bold text-gold mb-1">✏️ Estudio de Personalización</h4>
-      <p class="text-xs text-slate-300 mb-4">
-        Configura el pedido del cliente, guarda en este dispositivo y copia el enlace listo para enviar por WhatsApp.
+      <h4 class="font-display text-xl font-bold text-gold mb-1">✏️ Personalizar y Enviar</h4>
+      <p class="text-xs text-slate-300 mb-5">
+        Todo está separado en dos partes para que nunca te confundas: <strong>lo que queda guardado en la página</strong> y <strong>lo que se manda directo a WhatsApp</strong>.
       </p>
 
-      <form id="customize-form" class="space-y-4 text-sm max-h-[75vh] overflow-y-auto pr-1">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-amber-200 mb-1">¿Para quién es este regalo?</label>
-            <input id="input-recipient" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+      <div class="space-y-5 text-sm max-h-[75vh] overflow-y-auto pr-1">
+
+        <!-- BLOQUE 1: SOLO PARA GUARDAR EN LA PÁGINA -->
+        <div class="p-4 rounded-2xl bg-midnight/80 border border-gold/30 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">
+              🗂️ 1. Guardado en la Página (No se pierde al actualizar)
+            </span>
           </div>
-          <div>
-            <label class="block text-xs text-amber-200 mb-1">Firma (De parte de):</label>
-            <input id="input-sender" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
-          </div>
+
+          <form id="page-config-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-amber-200 mb-1">Destinatario (Para quién es):</label>
+                <input id="input-recipient" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-xs text-amber-200 mb-1">Firma (De parte de):</label>
+                <input id="input-sender" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-amber-200 mb-1">Título del Vale (Carta 4):</label>
+                <input id="input-voucher" type="text" maxlength="55" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-xs text-amber-200 mb-1">Descripción del Vale:</label>
+                <input id="input-voucher-desc" type="text" maxlength="110" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <label class="block text-xs text-amber-200 mb-1">Foto principal del Álbum de Recuerdos (se guarda en la página):</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="input-album-featured-img" type="text" placeholder="Pega URL de foto o sube abajo" class="flex-1 px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+                <input id="input-album-featured-file" type="file" accept="image/*" class="text-xs text-slate-300" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" id="btn-reset-defaults" class="px-3 py-1.5 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold">
+                Restaurar base
+              </button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-midnight font-bold text-xs shadow hover:brightness-110">
+                💾 Guardar en la Página
+              </button>
+            </div>
+            <p id="saved-page-feedback" class="text-xs text-emerald-400 hidden">✅ Cambios guardados en la página.</p>
+          </form>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-amber-200 mb-1">Título del Vale (Carta 4):</label>
-            <input id="input-voucher" type="text" maxlength="55" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+        <!-- BLOQUE 2: EXCLUSIVO PARA ENVIAR DIRECTO A WHATSAPP -->
+        <div class="p-4 rounded-2xl bg-emerald-950/35 border border-emerald-400/35 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">
+            📲 2. Enviar Directo a WhatsApp (Al hundir el botón sale directo)
           </div>
+
           <div>
-            <label class="block text-xs text-amber-200 mb-1">Descripción del Vale:</label>
-            <input id="input-voucher-desc" type="text" maxlength="110" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+            <label class="block text-xs text-emerald-100 mb-1">Número de WhatsApp destino (opcional, con código país):</label>
+            <input id="input-wa-phone" type="text" maxlength="20" placeholder="Ej: 584121234567 (déjalo vacío para elegir contacto en WhatsApp)" class="w-full px-3 py-2 rounded-xl bg-midnight border border-emerald-400/25 text-xs text-white focus:outline-none focus:border-emerald-400" />
           </div>
-        </div>
 
-        <!-- Personalizar las 4 postales Polaroid -->
-        <div class="pt-2 border-t border-white/10">
-          <p class="text-xs font-bold uppercase tracking-wider text-gold mb-2">📸 Postales Polaroid (Fotos y Dedicatorias)</p>
-          <div id="polaroid-editors" class="space-y-3"></div>
-        </div>
+          <div>
+            <label class="block text-xs text-emerald-100 mb-1">Mensaje que irá a WhatsApp junto al enlace:</label>
+            <textarea id="input-wa-message" rows="2" class="w-full px-3 py-2 rounded-xl bg-midnight border border-emerald-400/25 text-xs text-white focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
 
-        <!-- Enlace compartible generado -->
-        <div class="pt-3 border-t border-white/10 bg-midnight/80 p-3 rounded-xl">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-bold text-emerald-300">🔗 Enlace listo para entregar al cliente:</span>
-            <button type="button" id="btn-copy-share-link" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="btn-copy-only-link" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
               Copiar enlace
             </button>
+            <button type="button" id="btn-direct-whatsapp" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition active:scale-95">
+              🚀 Enviar directo a WhatsApp
+            </button>
           </div>
-          <input id="share-link-output" type="text" readonly class="w-full px-2.5 py-1.5 rounded bg-black/50 border border-white/15 text-[11px] text-slate-300 select-all" />
-          <p id="copy-feedback" class="text-[11px] text-emerald-400 mt-1 hidden">✅ ¡Enlace copiado! Ya puedes enviárselo por WhatsApp.</p>
+          <p id="wa-feedback" class="text-xs text-emerald-300 hidden">✅ Enlace copiado.</p>
         </div>
 
-        <div class="pt-2 flex flex-wrap justify-between gap-2">
-          <button type="button" id="btn-reset-defaults" class="px-3 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold">
-            Restaurar plantilla base
-          </button>
-          <div class="flex gap-2">
-            <button type="button" id="cancel-customize" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
-              Cerrar
-            </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-gold text-midnight font-bold text-xs shadow hover:brightness-110">
-              Guardar y Actualizar ✨
-            </button>
-          </div>
-        </div>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -946,7 +1024,8 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'liroy_navidad_config_v2';
+      const PAGE_STORAGE_KEY = 'liroy_navidad_page_v4';
+      const ALBUM_STORAGE_KEY = 'liroy_navidad_album_v4';
 
       const defaultPolaroids = [
         {
@@ -977,6 +1056,16 @@
         voucherTitle: 'VALE POR UNA CENA O SALIDA ESPECIAL',
         voucherDesc: 'Canjeable en cualquier momento del 2027 por risas, buena compañía y un momento inolvidable.',
         polaroids: JSON.parse(JSON.stringify(defaultPolaroids)),
+        albumItems: [
+          {
+            title: 'Recuerdo Especial 2026',
+            note: 'Un momento bonito para guardar en esta carpeta y llevar con alegría hacia el 2027.',
+            img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
+            date: 'Dic 2026',
+          },
+        ],
+        waPhone: '',
+        waMessage: '🎁 Te preparé este regalo interactivo de Navidad 2026 y Año Nuevo 2027. Ábrelo aquí:',
         currentLetter: 0,
         discoveredOrnaments: new Set(),
         lanternsLaunched: 0,
@@ -990,71 +1079,73 @@
           s: state.sender,
           vt: state.voucherTitle,
           vd: state.voucherDesc,
-          p: state.polaroids.map((item) => ({
-            t: item.title,
-            i: item.img.startsWith('data:') ? '' : item.img,
-            d: item.desc,
-          })),
+          wp: state.waPhone,
+          wm: state.waMessage,
         };
-        const json = JSON.stringify(compact);
-        return btoa(unescape(encodeURIComponent(json)));
+        return btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
       }
 
       function decodeSharePayload(encoded) {
         try {
-          const json = decodeURIComponent(escape(atob(encoded)));
-          const data = JSON.parse(json);
+          const data = JSON.parse(decodeURIComponent(escape(atob(encoded))));
           if (data.r) state.recipient = data.r;
           if (data.s) state.sender = data.s;
           if (data.vt) state.voucherTitle = data.vt;
           if (data.vd) state.voucherDesc = data.vd;
-          if (Array.isArray(data.p) && data.p.length === 4) {
-            state.polaroids = data.p.map((item, idx) => ({
-              title: item.t || defaultPolaroids[idx].title,
-              img: item.i || defaultPolaroids[idx].img,
-              desc: item.d || defaultPolaroids[idx].desc,
-            }));
-          }
+          if (typeof data.wp === 'string') state.waPhone = data.wp;
+          if (typeof data.wm === 'string' && data.wm) state.waMessage = data.wm;
           return true;
         } catch (_) {
           return false;
         }
       }
 
-      function loadSavedConfig() {
+      function loadPageStorage() {
+        const savedAlbum = localStorage.getItem(ALBUM_STORAGE_KEY);
+        if (savedAlbum) {
+          try {
+            const parsedAlbum = JSON.parse(savedAlbum);
+            if (Array.isArray(parsedAlbum) && parsedAlbum.length > 0) {
+              state.albumItems = parsedAlbum;
+            }
+          } catch (_) {}
+        }
+
         const hash = window.location.hash || '';
         if (hash.startsWith('#regalo=')) {
-          const payload = hash.slice('#regalo='.length);
-          if (decodeSharePayload(payload)) {
+          if (decodeSharePayload(hash.slice('#regalo='.length))) {
             state.clientViewMode = true;
             return;
           }
         }
 
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
+        const rawPage = localStorage.getItem(PAGE_STORAGE_KEY);
+        if (rawPage) {
           try {
-            const saved = JSON.parse(raw);
+            const saved = JSON.parse(rawPage);
             if (saved.recipient) state.recipient = saved.recipient;
             if (saved.sender) state.sender = saved.sender;
             if (saved.voucherTitle) state.voucherTitle = saved.voucherTitle;
             if (saved.voucherDesc) state.voucherDesc = saved.voucherDesc;
-            if (Array.isArray(saved.polaroids) && saved.polaroids.length === 4) {
-              state.polaroids = saved.polaroids;
-            }
+            if (typeof saved.waPhone === 'string') state.waPhone = saved.waPhone;
+            if (typeof saved.waMessage === 'string' && saved.waMessage) state.waMessage = saved.waMessage;
           } catch (_) {}
         }
       }
 
-      function saveConfig() {
-        const toSave = {
+      function savePageStorage() {
+        localStorage.setItem(PAGE_STORAGE_KEY, JSON.stringify({
           recipient: state.recipient,
           sender: state.sender,
           voucherTitle: state.voucherTitle,
           voucherDesc: state.voucherDesc,
-          polaroids: state.polaroids,
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+          waPhone: state.waPhone,
+          waMessage: state.waMessage,
+        }));
+      }
+
+      function saveAlbumStorage() {
+        localStorage.setItem(ALBUM_STORAGE_KEY, JSON.stringify(state.albumItems));
       }
 
       function buildShareUrl() {
@@ -1062,37 +1153,22 @@
         return `${base}#regalo=${encodeSharePayload()}`;
       }
 
+      /* CONTADOR 2027 */
+      function updateCountdown() {
+        const diff = Math.max(0, new Date('2027-01-01T00:00:00').getTime() - Date.now());
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
       const ornamentsData = [
-        {
-          title: 'La Magia de Compartir',
-          emoji: '🎄',
-          text: 'Que esta Navidad 2026 ilumine cada rincón de tu hogar con risas sinceras, abrazos que reconfortan el alma y esa paz bonita que solo llega cuando estamos rodeados de cariño.',
-        },
-        {
-          title: 'Estrella de Nuevos Sueños',
-          emoji: '⭐',
-          text: 'Cada año que termina deja aprendizajes valiosos. Que la estrella de esta Navidad te guíe hacia proyectos emocionantes y metas cumplidas en el 2027.',
-        },
-        {
-          title: 'Salud y Bienestar',
-          emoji: '🕊️',
-          text: 'El mejor regalo de todos no cabe debajo del árbol: es tener salud, tranquilidad mental y energía para disfrutar cada amanecer del nuevo año.',
-        },
-        {
-          title: 'Aventuras por Descubrir',
-          emoji: '🧭',
-          text: 'Que el 2027 te traiga caminos nuevos, lugares hermosos por conocer y motivos de sobra para celebrar la vida en grande.',
-        },
-        {
-          title: 'Amor y Gratitud',
-          emoji: '❤️',
-          text: 'Gracias por ser parte de este 2026. Tu presencia, tu apoyo y tu forma de ser hacen que el mundo sea un lugar mucho más luminoso.',
-        },
-        {
-          title: 'Prosperidad y Abundancia',
-          emoji: '✨',
-          text: 'Que nunca falten las oportunidades, los éxitos merecidos y la alegría de ver florecer todo aquello por lo que tanto trabajas.',
-        },
+        { title: 'La Magia de Compartir', emoji: '🎄', text: 'Que esta Navidad 2026 ilumine cada rincón de tu hogar con risas sinceras, abrazos que reconfortan el alma y esa paz bonita que solo llega cuando estamos rodeados de cariño.' },
+        { title: 'Estrella de Nuevos Sueños', emoji: '⭐', text: 'Cada año que termina deja aprendizajes valiosos. Que la estrella de esta Navidad te guíe hacia proyectos emocionantes y metas cumplidas en el 2027.' },
+        { title: 'Salud y Bienestar', emoji: '🕊️', text: 'El mejor regalo de todos no cabe debajo del árbol: es tener salud, tranquilidad mental y energía para disfrutar cada amanecer del nuevo año.' },
+        { title: 'Aventuras por Descubrir', emoji: '🧭', text: 'Que el 2027 te traiga caminos nuevos, lugares hermosos por conocer y motivos de sobra para celebrar la vida en grande.' },
+        { title: 'Amor y Gratitud', emoji: '❤️', text: 'Gracias por ser parte de este 2026. Tu presencia, tu apoyo y tu forma de ser hacen que el mundo sea un lugar mucho más luminoso.' },
+        { title: 'Prosperidad y Abundancia', emoji: '✨', text: 'Que nunca falten las oportunidades, los éxitos merecidos y la alegría de ver florecer todo aquello por lo que tanto trabajas.' },
       ];
 
       function getLettersData() {
@@ -1142,7 +1218,7 @@
         ];
       }
 
-      /* AUDIO WEB API */
+      /* AUDIO */
       let audioCtx = null;
       let melodyTimer = null;
       const musicBoxNotes = [
@@ -1204,10 +1280,7 @@
       function stopMusicLoop() {
         state.musicPlaying = false;
         updateMusicUI();
-        if (melodyTimer) {
-          clearInterval(melodyTimer);
-          melodyTimer = null;
-        }
+        if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
       }
 
       function updateMusicUI() {
@@ -1216,11 +1289,10 @@
       }
 
       document.getElementById('btn-music').addEventListener('click', () => {
-        if (state.musicPlaying) stopMusicLoop();
-        else startMusicLoop();
+        if (state.musicPlaying) stopMusicLoop(); else startMusicLoop();
       });
 
-      /* CANVAS: NIEVE Y FUEGOS ARTIFICIALES */
+      /* CANVAS */
       const canvas = document.getElementById('magic-canvas');
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = window.innerWidth);
@@ -1290,7 +1362,7 @@
         requestAnimationFrame(animateCanvas);
       }
 
-      /* ETAPA 1: ABRIR REGALO */
+      /* ETAPA 1 */
       const giftBox = document.getElementById('gift-box');
       const btnOpenGift = document.getElementById('btn-open-gift');
       const stageIntro = document.getElementById('stage-intro');
@@ -1309,7 +1381,6 @@
         spawnBurst(cx, cy, 65);
         setTimeout(() => spawnBurst(cx - 80, cy - 40, 40), 220);
         setTimeout(() => spawnBurst(cx + 80, cy - 40, 40), 360);
-
         setTimeout(() => {
           stageIntro.style.opacity = '0';
           stageIntro.style.transform = 'scale(0.95)';
@@ -1323,12 +1394,10 @@
       }
 
       giftBox.addEventListener('click', openGiftExperience);
-      giftBox.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') openGiftExperience();
-      });
+      giftBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openGiftExperience(); });
       btnOpenGift.addEventListener('click', openGiftExperience);
 
-      /* ETAPA 2A: ÁRBOL INTERACTIVO */
+      /* ÁRBOL */
       let activeOrnamentIndex = 0;
       const ornamentBtns = document.querySelectorAll('.ornament-btn');
 
@@ -1347,8 +1416,7 @@
 
       ornamentBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          const idx = Number(btn.getAttribute('data-ornament'));
-          selectOrnament(idx);
+          selectOrnament(Number(btn.getAttribute('data-ornament')));
           spawnBurst(e.clientX || width / 2, e.clientY || height / 2, 24);
         });
       });
@@ -1357,13 +1425,12 @@
         selectOrnament((activeOrnamentIndex + 1) % ornamentsData.length);
       });
 
-      /* ETAPA 2B: GALERÍA POLAROID DINÁMICA */
+      /* POSTALES */
       const polaroidsGrid = document.getElementById('polaroids-grid');
       const polaroidModal = document.getElementById('polaroid-modal');
       const modalImgWrap = document.getElementById('modal-polaroid-img-wrap');
       const modalTitle = document.getElementById('modal-polaroid-title');
       const modalDesc = document.getElementById('modal-polaroid-desc');
-
       const rotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-2'];
 
       function renderPolaroids() {
@@ -1398,18 +1465,15 @@
       }
 
       document.getElementById('close-polaroid-modal').addEventListener('click', closePolaroidModal);
-      polaroidModal.addEventListener('click', (e) => {
-        if (e.target === polaroidModal) closePolaroidModal();
-      });
+      polaroidModal.addEventListener('click', (e) => { if (e.target === polaroidModal) closePolaroidModal(); });
 
-      /* ETAPA 3: 4 CARTAS */
+      /* CARTAS */
       const envelopeBox = document.getElementById('envelope-box');
       const letterTabs = document.querySelectorAll('.letter-tab');
 
       function renderLetter(index, startOpen = false) {
         state.currentLetter = index;
-        const letters = getLettersData();
-        const item = letters[index];
+        const item = getLettersData()[index];
 
         letterTabs.forEach((tab, i) => {
           if (i === index) {
@@ -1425,9 +1489,7 @@
         document.getElementById('letter-stamp').textContent = item.stamp;
         document.getElementById('letter-heading').textContent = item.heading;
         document.getElementById('letter-signature').textContent = state.sender;
-
-        const bodyEl = document.getElementById('letter-body');
-        bodyEl.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        document.getElementById('letter-body').innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
 
         const voucherBox = document.getElementById('golden-voucher-box');
         if (item.hasVoucher) {
@@ -1442,33 +1504,86 @@
           envelopeBox.classList.add('envelope-open');
         } else {
           envelopeBox.classList.remove('envelope-open');
-          setTimeout(() => {
-            envelopeBox.classList.add('envelope-open');
-            playSparkleSfx();
-          }, 520);
+          setTimeout(() => { envelopeBox.classList.add('envelope-open'); playSparkleSfx(); }, 520);
         }
       }
 
-      letterTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          renderLetter(Number(tab.getAttribute('data-letter-tab')), false);
-        });
+      letterTabs.forEach((tab) => tab.addEventListener('click', () => renderLetter(Number(tab.getAttribute('data-letter-tab')), false)));
+      document.getElementById('btn-break-seal').addEventListener('click', () => { envelopeBox.classList.add('envelope-open'); playSparkleSfx(); });
+      document.getElementById('btn-prev-letter').addEventListener('click', () => renderLetter((state.currentLetter - 1 + 4) % 4, false));
+      document.getElementById('btn-next-letter').addEventListener('click', () => renderLetter((state.currentLetter + 1) % 4, false));
+
+      /* ÁLBUM DE RECUERDOS GUARDADO EN LA PÁGINA */
+      const albumGrid = document.getElementById('album-grid');
+      let pendingAlbumFileData = '';
+
+      document.getElementById('album-file-input').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { pendingAlbumFileData = reader.result; };
+        reader.readAsDataURL(file);
       });
 
-      document.getElementById('btn-break-seal').addEventListener('click', () => {
-        envelopeBox.classList.add('envelope-open');
+      function renderAlbum() {
+        albumGrid.innerHTML = '';
+        state.albumItems.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-midnight/80 border border-gold/25 overflow-hidden flex flex-col justify-between';
+          card.innerHTML = `
+            <div>
+              ${item.img ? `<div class="aspect-[16/10] bg-slate-900 overflow-hidden"><img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" /></div>` : ''}
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold">🗂️ Carpeta #${idx + 1}</span>
+                  <span class="text-[11px] text-slate-400">${item.date || ''}</span>
+                </div>
+                <h5 class="font-bold text-amber-100 text-base">${item.title}</h5>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">${item.note}</p>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 border-t border-white/10 flex justify-end">
+              <button type="button" class="text-xs text-slate-400 hover:text-red-400 transition">Eliminar</button>
+            </div>
+          `;
+          card.querySelector('button').addEventListener('click', () => {
+            state.albumItems.splice(idx, 1);
+            saveAlbumStorage();
+            renderAlbum();
+          });
+          albumGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById('btn-add-album-item').addEventListener('click', () => {
+        const titleVal = document.getElementById('album-title-input').value.trim();
+        const urlVal = document.getElementById('album-img-input').value.trim();
+        const noteVal = document.getElementById('album-note-input').value.trim();
+
+        if (!titleVal && !noteVal && !urlVal && !pendingAlbumFileData) return;
+
+        const chosenImg = pendingAlbumFileData || urlVal || 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80';
+        const dateStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+
+        state.albumItems.unshift({
+          title: titleVal || 'Recuerdo Guardado',
+          note: noteVal || 'Guardado en el álbum de esta página.',
+          img: chosenImg,
+          date: dateStr,
+        });
+
+        saveAlbumStorage();
+        renderAlbum();
+
+        document.getElementById('album-title-input').value = '';
+        document.getElementById('album-img-input').value = '';
+        document.getElementById('album-note-input').value = '';
+        document.getElementById('album-file-input').value = '';
+        pendingAlbumFileData = '';
         playSparkleSfx();
       });
 
-      document.getElementById('btn-prev-letter').addEventListener('click', () => {
-        renderLetter((state.currentLetter - 1 + 4) % 4, false);
-      });
-
-      document.getElementById('btn-next-letter').addEventListener('click', () => {
-        renderLetter((state.currentLetter + 1) % 4, false);
-      });
-
-      /* ETAPA 4: FAROLILLOS Y FUEGOS ARTIFICIALES */
+      /* FAROLILLOS Y FUEGOS ARTIFICIALES */
       const skyStage = document.getElementById('sky-stage');
       const wishInput = document.getElementById('wish-input');
 
@@ -1488,32 +1603,19 @@
         setTimeout(() => lantern.remove(), 6600);
       }
 
-      document.getElementById('btn-launch-lantern').addEventListener('click', () => {
-        launchSkyLantern(wishInput.value);
-        wishInput.value = '';
-      });
-
-      wishInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          launchSkyLantern(wishInput.value);
-          wishInput.value = '';
-        }
-      });
-
-      document.querySelectorAll('.quick-wish').forEach((btn) => {
-        btn.addEventListener('click', () => launchSkyLantern(btn.textContent));
-      });
+      document.getElementById('btn-launch-lantern').addEventListener('click', () => { launchSkyLantern(wishInput.value); wishInput.value = ''; });
+      wishInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { launchSkyLantern(wishInput.value); wishInput.value = ''; } });
+      document.querySelectorAll('.quick-wish').forEach((btn) => btn.addEventListener('click', () => launchSkyLantern(btn.textContent)));
 
       function triggerGrandFireworks() {
         playSparkleSfx();
-        const coords = [
+        [
           [width * 0.25, height * 0.3],
           [width * 0.5, height * 0.22],
           [width * 0.75, height * 0.32],
           [width * 0.38, height * 0.45],
           [width * 0.65, height * 0.42],
-        ];
-        coords.forEach(([fx, fy], idx) => {
+        ].forEach(([fx, fy], idx) => {
           setTimeout(() => {
             spawnBurst(fx, fy, 55);
             playChimeTone(523.25 + idx * 110, 0.4, 0.05);
@@ -1527,16 +1629,25 @@
         spawnBurst(e.clientX, e.clientY, 32);
       });
 
-      /* ESTUDIO DE PERSONALIZACIÓN */
+      /* PANEL ORDENADO: PÁGINA VS WHATSAPP */
       const customizeModal = document.getElementById('customize-modal');
       const btnCustomize = document.getElementById('btn-customize');
-      const polaroidEditors = document.getElementById('polaroid-editors');
+      let pendingFeaturedImg = '';
 
-      function applyPersonalization() {
+      document.getElementById('input-album-featured-file').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { pendingFeaturedImg = reader.result; };
+        reader.readAsDataURL(file);
+      });
+
+      function applyAllToPage() {
         document.getElementById('display-recipient-intro').textContent = state.recipient;
         document.getElementById('display-recipient-hero').textContent = state.recipient;
         renderPolaroids();
         renderLetter(state.currentLetter, true);
+        renderAlbum();
       }
 
       function openCustomizeModal() {
@@ -1544,44 +1655,10 @@
         document.getElementById('input-sender').value = state.sender;
         document.getElementById('input-voucher').value = state.voucherTitle;
         document.getElementById('input-voucher-desc').value = state.voucherDesc;
-
-        polaroidEditors.innerHTML = '';
-        state.polaroids.forEach((p, idx) => {
-          const row = document.createElement('div');
-          row.className = 'p-3 rounded-xl bg-midnight/70 border border-white/10 space-y-2';
-          row.innerHTML = `
-            <div class="text-xs font-bold text-amber-200">Postal #${idx + 1}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" data-p-title="${idx}" value="${p.title}" placeholder="Título postal"
-                class="px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
-              <input type="text" data-p-img="${idx}" value="${p.img.startsWith('data:') ? '' : p.img}" placeholder="URL de imagen (o sube abajo)"
-                class="px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
-            </div>
-            <div class="flex items-center gap-2">
-              <input type="file" accept="image/*" data-p-file="${idx}" class="text-[11px] text-slate-300" />
-            </div>
-            <input type="text" data-p-desc="${idx}" value="${p.desc}" placeholder="Dedicatoria de la postal"
-              class="w-full px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
-          `;
-          polaroidEditors.appendChild(row);
-        });
-
-        // Permitir subir foto local desde galería/PC
-        polaroidEditors.querySelectorAll('input[type="file"]').forEach((fileInput) => {
-          fileInput.addEventListener('change', (ev) => {
-            const idx = Number(fileInput.getAttribute('data-p-file'));
-            const file = ev.target.files && ev.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              state.polaroids[idx].img = reader.result;
-            };
-            reader.readAsDataURL(file);
-          });
-        });
-
-        document.getElementById('share-link-output').value = buildShareUrl();
-        document.getElementById('copy-feedback').classList.add('hidden');
+        document.getElementById('input-wa-phone').value = state.waPhone;
+        document.getElementById('input-wa-message').value = state.waMessage;
+        document.getElementById('saved-page-feedback').classList.add('hidden');
+        document.getElementById('wa-feedback').classList.add('hidden');
         customizeModal.classList.remove('hidden');
         customizeModal.classList.add('flex');
       }
@@ -1593,59 +1670,84 @@
 
       btnCustomize.addEventListener('click', openCustomizeModal);
       document.getElementById('close-customize-modal').addEventListener('click', closeCustomizeModal);
-      document.getElementById('cancel-customize').addEventListener('click', closeCustomizeModal);
-      customizeModal.addEventListener('click', (e) => {
-        if (e.target === customizeModal) closeCustomizeModal();
-      });
-
-      // Acceso oculto en el footer por si se abrió en modo cliente
       document.getElementById('page-footer').addEventListener('dblclick', openCustomizeModal);
+      customizeModal.addEventListener('click', (e) => { if (e.target === customizeModal) closeCustomizeModal(); });
 
-      document.getElementById('btn-copy-share-link').addEventListener('click', () => {
-        const shareInput = document.getElementById('share-link-output');
-        shareInput.select();
-        navigator.clipboard?.writeText(shareInput.value);
-        document.getElementById('copy-feedback').classList.remove('hidden');
-      });
-
-      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
-        window.location.href = window.location.href.split('#')[0];
-      });
-
-      document.getElementById('customize-form').addEventListener('submit', (e) => {
+      // Guardar en la página
+      document.getElementById('page-config-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const r = document.getElementById('input-recipient').value.trim();
         const s = document.getElementById('input-sender').value.trim();
         const v = document.getElementById('input-voucher').value.trim();
         const vd = document.getElementById('input-voucher-desc').value.trim();
+        const featUrl = document.getElementById('input-album-featured-img').value.trim();
 
         if (r) state.recipient = r;
         if (s) state.sender = s;
         if (v) state.voucherTitle = v;
         if (vd) state.voucherDesc = vd;
 
-        state.polaroids.forEach((p, idx) => {
-          const tVal = polaroidEditors.querySelector(`[data-p-title="${idx}"]`).value.trim();
-          const imgVal = polaroidEditors.querySelector(`[data-p-img="${idx}"]`).value.trim();
-          const dVal = polaroidEditors.querySelector(`[data-p-desc="${idx}"]`).value.trim();
-          if (tVal) p.title = tVal;
-          if (imgVal) p.img = imgVal;
-          if (dVal) p.desc = dVal;
-        });
+        if (pendingFeaturedImg || featUrl) {
+          state.albumItems.unshift({
+            title: `Foto para ${state.recipient}`,
+            note: 'Guardada en el álbum de esta página.',
+            img: pendingFeaturedImg || featUrl,
+            date: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }),
+          });
+          saveAlbumStorage();
+          pendingFeaturedImg = '';
+          document.getElementById('input-album-featured-img').value = '';
+          document.getElementById('input-album-featured-file').value = '';
+        }
 
-        saveConfig();
-        applyPersonalization();
-        document.getElementById('share-link-output').value = buildShareUrl();
+        savePageStorage();
+        applyAllToPage();
+        document.getElementById('saved-page-feedback').classList.remove('hidden');
         playSparkleSfx();
       });
 
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        localStorage.removeItem(PAGE_STORAGE_KEY);
+        localStorage.removeItem(ALBUM_STORAGE_KEY);
+        window.location.href = window.location.href.split('#')[0];
+      });
+
+      // Enviar directo a WhatsApp
+      function triggerDirectWhatsApp() {
+        state.waPhone = document.getElementById('input-wa-phone').value.trim();
+        const customMsg = document.getElementById('input-wa-message').value.trim();
+        if (customMsg) state.waMessage = customMsg;
+        savePageStorage();
+
+        const shareUrl = buildShareUrl();
+        const fullText = encodeURIComponent(`${state.waMessage}\n${shareUrl}`);
+        const cleanPhone = state.waPhone.replace(/\D/g, '');
+        const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${fullText}` : `https://wa.me/?text=${fullText}`;
+        window.open(waUrl, '_blank', 'noopener');
+      }
+
+      document.getElementById('btn-direct-whatsapp').addEventListener('click', triggerDirectWhatsApp);
+
+      document.getElementById('btn-copy-only-link').addEventListener('click', () => {
+        state.waPhone = document.getElementById('input-wa-phone').value.trim();
+        const customMsg = document.getElementById('input-wa-message').value.trim();
+        if (customMsg) state.waMessage = customMsg;
+        savePageStorage();
+
+        navigator.clipboard?.writeText(buildShareUrl());
+        const fb = document.getElementById('wa-feedback');
+        fb.textContent = '✅ Enlace copiado al portapapeles.';
+        fb.classList.remove('hidden');
+      });
+
       window.onload = function () {
-        loadSavedConfig();
+        loadPageStorage();
         if (state.clientViewMode) {
           btnCustomize.classList.add('hidden');
         }
-        applyPersonalization();
+        applyAllToPage();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
         animateCanvas();
       };
     })();
